@@ -58,6 +58,14 @@ describe('test .pluralize', function () {
 });
 
 describe('test .singularize', function () {
+  it('keeps the e in regular -oe nouns', function () {
+    for (const word of ['shoe', 'horseshoe', 'toe', 'foe', 'canoe', 'Shoe']) {
+      expect(inflection.singularize(word + 's')).toEqual(word);
+    }
+    expect(inflection.singularize('potatoes')).toEqual('potato');
+    expect(inflection.singularize('heroes')).toEqual('hero');
+  });
+
   it('should singularize the given word', function () {
     expect(inflection.singularize('status')).toEqual('status');
     expect(inflection.singularize('child')).toEqual('child');
