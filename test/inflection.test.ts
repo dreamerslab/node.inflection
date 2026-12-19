@@ -88,6 +88,22 @@ describe('test .singularize', function () {
     expect(inflection.singularize('heroes')).toEqual('hero');
   });
 
+  it('keeps the e in regular -ie nouns and singular -dive and -cactus forms', function () {
+    for (const word of ['pie', 'tie', 'lie', 'cookie', 'zombie', 'selfie', 'brownie', 'calorie']) {
+      expect(inflection.singularize(word + 's')).toEqual(word);
+    }
+    expect(inflection.singularize('dives')).toEqual('dive');
+    expect(inflection.singularize('dive')).toEqual('dive');
+    expect(inflection.pluralize('dive')).toEqual('dives');
+    expect(inflection.singularize('endives')).toEqual('endive');
+    expect(inflection.singularize('cactus')).toEqual('cactus');
+    expect(inflection.pluralize('cactus')).toEqual('cactuses');
+    expect(inflection.singularize('cactuses')).toEqual('cactus');
+    expect(inflection.singularize(inflection.pluralize('cactus'))).toEqual('cactus');
+    expect(inflection.singularize('queries')).toEqual('query');
+    expect(inflection.singularize('movies')).toEqual('movie');
+  });
+
   it('should singularize the given word', function () {
     expect(inflection.singularize('status')).toEqual('status');
     expect(inflection.singularize('child')).toEqual('child');
