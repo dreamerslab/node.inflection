@@ -395,6 +395,9 @@ const regex = {
       '(?:^(?:ata|brah|cai|cay|des|dol|ger|het|mussul|nor|otto|ro|sha|talis|turko)|hu)man$',
       'gi'
     ),
+    // singular nouns that end in -lice, -mice or -louse, not forms of louse or mouse
+    // (slice, splice, accomplice, chalice, blouse)
+    slice: new RegExp('(slice|plice|[hm]alice|\\balice|pumice|blouse)$', 'gi'),
     person: new RegExp('(pe)rson$', 'gi'),
     child: new RegExp('(child)$', 'gi'),
     drive: new RegExp('(drive)$', 'gi'),
@@ -432,6 +435,7 @@ const regex = {
 const pluralRules: [RegExp, string?][] = [
   [regex.plural.menSingular, '$&s'],
   [regex.singular.manNonCompound, '$&s'],
+  [regex.singular.slice, '$&s'],
 
   // do not replace if its already a plural word
   [regex.plural.men],
@@ -512,6 +516,7 @@ const pluralRules: [RegExp, string?][] = [
 const singularRules: [RegExp, string?][] = [
   // do not replace if its already a singular word
   [regex.plural.menSingular],
+  [regex.singular.slice],
   [regex.singular.man],
   [regex.singular.person],
   [regex.singular.child],

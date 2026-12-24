@@ -77,9 +77,47 @@ describe('test .pluralize', function () {
     expect(inflection.pluralize('omen')).toEqual('omens');
     expect(inflection.pluralize('abdomen')).toEqual('abdomens');
   });
+
+  it('should pluralize nouns that only look like louse, lice or mice', function () {
+    expect(inflection.pluralize('slice')).toEqual('slices');
+    expect(inflection.pluralize('TimeSlice')).toEqual('TimeSlices');
+    expect(inflection.pluralize('accomplice')).toEqual('accomplices');
+    expect(inflection.pluralize('chalice')).toEqual('chalices');
+    expect(inflection.pluralize('Alice')).toEqual('Alices');
+    expect(inflection.pluralize('pumice')).toEqual('pumices');
+    expect(inflection.pluralize('blouse')).toEqual('blouses');
+    expect(inflection.pluralize('slices')).toEqual('slices');
+    // real forms of mouse and louse
+    expect(inflection.pluralize('mouse')).toEqual('mice');
+    expect(inflection.pluralize('dormouse')).toEqual('dormice');
+    expect(inflection.pluralize('louse')).toEqual('lice');
+    expect(inflection.pluralize('mice')).toEqual('mice');
+    expect(inflection.pluralize('woodlice')).toEqual('woodlice');
+  });
 });
 
 describe('test .singularize', function () {
+  it('keeps singular nouns that only look like lice or mice', function () {
+    for (const word of [
+      'slice',
+      'time_slice',
+      'accomplice',
+      'chalice',
+      'malice',
+      'Alice',
+      'pumice',
+      'blouse',
+    ]) {
+      expect(inflection.singularize(word)).toEqual(word);
+      expect(inflection.singularize(word + 's')).toEqual(word);
+    }
+    expect(inflection.singularize('mice')).toEqual('mouse');
+    expect(inflection.singularize('dormice')).toEqual('dormouse');
+    expect(inflection.singularize('lice')).toEqual('louse');
+    expect(inflection.singularize('woodlice')).toEqual('woodlouse');
+    expect(inflection.singularize('SeaLice')).toEqual('SeaLouse');
+  });
+
   it('keeps the e in regular -oe nouns', function () {
     for (const word of ['shoe', 'horseshoe', 'toe', 'foe', 'canoe', 'Shoe']) {
       expect(inflection.singularize(word + 's')).toEqual(word);
