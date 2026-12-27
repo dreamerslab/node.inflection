@@ -405,6 +405,11 @@ const regex = {
     summons: new RegExp('^(summons|bonus)$', 'gi'),
     bus: new RegExp('(bu)s$', 'gi'),
     buffalo: new RegExp('(buffal|tomat|potat)o$', 'gi'),
+    // Regular nouns ending in -ta, not plurals of -tum.
+    regularTa: new RegExp(
+      '^(beta|cta|delta|fajita|iota|magenta|regatta|ricotta|trifecta)$',
+      'gi'
+    ),
     tium: new RegExp('([ti])um$', 'gi'),
     sis: new RegExp('sis$', 'gi'),
     ffe: new RegExp('(?:([^f])fe|([lr])f)$', 'gi'),
@@ -432,6 +437,7 @@ const regex = {
 const pluralRules: [RegExp, string?][] = [
   [regex.plural.menSingular, '$&s'],
   [regex.singular.manNonCompound, '$&s'],
+  [regex.singular.regularTa, '$&s'],
 
   // do not replace if its already a plural word
   [regex.plural.men],
@@ -523,6 +529,7 @@ const singularRules: [RegExp, string?][] = [
   [regex.singular.summons],
   [regex.singular.bus],
   [regex.singular.buffalo],
+  [regex.singular.regularTa],
   [regex.singular.tium],
   [regex.singular.sis],
   [regex.singular.ffe],

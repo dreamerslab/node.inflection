@@ -2,6 +2,23 @@ import * as inflection from '../src/inflection';
 import { describe, it, expect } from 'vitest';
 
 describe('test .pluralize', function () {
+  it.each([
+    'ricotta',
+    'trifecta',
+    'regatta',
+    'iota',
+    'fajita',
+    'delta',
+    'magenta',
+    'beta',
+    'CTA',
+    'cta',
+  ])('should inflect %s as a regular noun', function (word) {
+    expect(inflection.singularize(word)).toEqual(word);
+    expect(inflection.pluralize(word)).toEqual(word + 's');
+    expect(inflection.singularize(word + 's')).toEqual(word);
+  });
+
   it('should pluralize the given word', function () {
     expect(inflection.pluralize('accommodation')).toEqual('accommodation');
     expect(inflection.pluralize('people')).toEqual('people');
