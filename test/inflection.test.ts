@@ -116,6 +116,52 @@ describe('test .pluralize', function () {
   });
 });
 
+describe('test .pluralize and .singularize on common nouns', function () {
+  it.each([
+    ['safe', 'safes'],
+    ['failsafe', 'failsafes'],
+    ['cafe', 'cafes'],
+    ['carafe', 'carafes'],
+    ['knife', 'knives'],
+    ['buzz', 'buzzes'],
+    ['waltz', 'waltzes'],
+    ['topaz', 'topazes'],
+    ['fez', 'fezzes'],
+    ['quiz', 'quizzes'],
+    ['bronze', 'bronzes'],
+    ['chintz', 'chintzes'],
+    ['mezze', 'mezzes'],
+    ['blintze', 'blintzes'],
+    ['census', 'censuses'],
+    ['consensus', 'consensuses'],
+    ['stomach', 'stomachs'],
+    ['epoch', 'epochs'],
+    ['eunuch', 'eunuchs'],
+    ['loch', 'lochs'],
+    ['tech', 'techs'],
+    ['monarch', 'monarchs'],
+    ['patriarch', 'patriarchs'],
+    ['matriarch', 'matriarchs'],
+    ['oligarch', 'oligarchs'],
+    ['arch', 'arches'],
+    ['beach', 'beaches'],
+    ['leaf', 'leaves'],
+    ['Leaf', 'Leaves'],
+    ['sick_leave', 'sick_leaves'],
+    ['thief', 'thieves'],
+    ['loaf', 'loaves'],
+    ['meatloaf', 'meatloaves'],
+    ['sheave', 'sheaves'],
+    ['oaf', 'oafs'],
+    ['belief', 'beliefs'],
+  ])('%s <-> %s', function (singular, plural) {
+    expect(inflection.pluralize(singular)).toEqual(plural);
+    expect(inflection.pluralize(plural)).toEqual(plural);
+    expect(inflection.singularize(plural)).toEqual(singular);
+    expect(inflection.singularize(singular)).toEqual(singular);
+  });
+});
+
 describe('test .singularize', function () {
   it('keeps singular nouns that only look like lice or mice', function () {
     for (const word of [
