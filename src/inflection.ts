@@ -658,7 +658,8 @@ const idSuffix = new RegExp('(_ids|_id)$', 'g');
 const underbar = new RegExp('_', 'g');
 const spaceOrUnderbar = new RegExp('[ _]', 'g');
 const uppercase = new RegExp('([A-Z])', 'g');
-const underbarPrefix = new RegExp('^_');
+// The underscore added before a leading uppercase letter.
+const underbarPrefix = new RegExp('^_(?=_*[A-Z])');
 
 /**
  * A helper method that applies rules based replacement to a String.
@@ -962,10 +963,15 @@ export function demodulize(str: string) {
  *     inflection.tableize( 'MessageBusProperty' ); // === 'message_bus_properties'
  */
 export function tableize(str: string) {
+  const name = demodulize(str);
   str = underscore(str);
-  str = pluralize(str);
 
-  return str;
+  if (!name.startsWith('_')) return pluralize(str);
+
+  // Some rules only match a whole word, not one behind a leading underscore.
+  const word = underscore(name).replace(/^_+/, '');
+
+  return str.substring(0, str.length - word.length) + pluralize(word);
 }
 
 /**
