@@ -383,6 +383,7 @@ const regex = {
     genera: new RegExp('^genera$', 'gi'),
     nuclei: new RegExp('^(nucle)i$', 'gi'),
     nucleuses: new RegExp('^(nucle)uses$', 'gi'),
+    confetti: new RegExp('^(confett)i$', 'gi'),
     gases: new RegExp('^(gas|lens|bias|atlas|iris)es$', 'gi'),
     ss: new RegExp('ss$', 'gi'),
     s: new RegExp('s$', 'gi'),
@@ -431,6 +432,7 @@ const regex = {
     criterion: new RegExp('^(criteri)on$', 'gi'),
     genus: new RegExp('^genus$', 'gi'),
     nucleus: new RegExp('^(nucle)us$', 'gi'),
+    confetto: new RegExp('^(confett)o$', 'gi'),
     gas: new RegExp('^(gas|lens|bias|atlas|iris)$', 'gi'),
     s: new RegExp('s$', 'gi'),
     common: new RegExp('$', 'gi'),
@@ -478,6 +480,7 @@ const pluralRules: [RegExp, string?][] = [
   [regex.plural.genera],
   [regex.plural.nuclei],
   [regex.plural.nucleuses],
+  [regex.plural.confetti],
   [regex.plural.gases],
 
   // original rule
@@ -510,6 +513,7 @@ const pluralRules: [RegExp, string?][] = [
   [regex.singular.criterion, '$1a'],
   [regex.singular.genus, 'genera'],
   [regex.singular.nucleus, '$1i'],
+  [regex.singular.confetto, '$1i'],
   [regex.singular.gas, '$1es'],
 
   [regex.singular.s, 's'],
@@ -552,6 +556,7 @@ const singularRules: [RegExp, string?][] = [
   [regex.singular.criterion],
   [regex.singular.genus],
   [regex.singular.nucleus],
+  [regex.singular.confetto],
   [regex.singular.gas],
 
   // original rule
@@ -564,6 +569,7 @@ const singularRules: [RegExp, string?][] = [
   [regex.plural.criteria, '$1on'],
   [regex.plural.nuclei, '$1us'],
   [regex.plural.nucleuses, '$1us'],
+  [regex.plural.confetti, '$1o'],
   [regex.plural.tia, '$1um'],
   [regex.plural.analyses, '$1sis'],
   [regex.plural.hives, '$1ve'],

@@ -71,6 +71,9 @@ describe('test .pluralize', function () {
     expect(inflection.pluralize('nucleus')).toEqual('nuclei');
     expect(inflection.pluralize('nuclei')).toEqual('nuclei');
     expect(inflection.pluralize('nucleuses')).toEqual('nucleuses');
+    expect(inflection.pluralize('confetto')).toEqual('confetti');
+    expect(inflection.pluralize('Confetto')).toEqual('Confetti');
+    expect(inflection.pluralize('confetti')).toEqual('confetti');
     expect(inflection.pluralize('gas')).toEqual('gases');
     expect(inflection.pluralize('gases')).toEqual('gases');
     expect(inflection.pluralize('lens')).toEqual('lenses');
@@ -196,6 +199,8 @@ describe('test .singularize', function () {
     expect(inflection.singularize('nuclei')).toEqual('nucleus');
     expect(inflection.singularize('nucleuses')).toEqual('nucleus');
     expect(inflection.singularize('nucleus')).toEqual('nucleus');
+    expect(inflection.singularize('confetti')).toEqual('confetto');
+    expect(inflection.singularize('confetto')).toEqual('confetto');
     expect(inflection.singularize('analyses')).toEqual('analysis');
     expect(inflection.singularize('bases')).toEqual('basis');
     expect(inflection.singularize('diagnoses')).toEqual('diagnosis');
