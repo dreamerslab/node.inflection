@@ -450,6 +450,17 @@ describe('test .foreignKey', function () {
 });
 
 describe('test .ordinalize', function () {
+  it('puts suffixes before punctuation and preserves whitespace', function () {
+    expect(inflection.ordinalize('Places: 1, 2,\t3\nand 11, 12, 13.')).toEqual(
+      'Places: 1st, 2nd,\t3rd\nand 11th, 12th, 13th.'
+    );
+  });
+
+  it('leaves existing ordinals and mixed tokens alone', function () {
+    const text = '1st 22nd 3rd 4th 3D 1.5 2026-01-01';
+    expect(inflection.ordinalize(text)).toEqual(text);
+  });
+
   it('should ordinalize the given word', function () {
     expect(inflection.ordinalize('the 1 pitch')).toEqual('the 1st pitch');
   });

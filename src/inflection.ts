@@ -1016,32 +1016,24 @@ export function foreignKey(str: string, dropIdUbar?: boolean) {
  *     inflection.ordinalize( 'the 1 pitch' ); // === 'the 1st pitch'
  */
 export function ordinalize(str: string) {
-  const strArr = str.split(' ');
-  const j = strArr.length;
+  // Match whole integers, leaving punctuation outside the replacement.
+  return str.replace(
+    /(^|\s)([+-]?\d+)(?=[.,;:!?]?(?:\s|$))/g,
+    (match, _space, number: string) => {
+      if (/1[123]$/.test(number)) return match + 'th';
 
-  for (let i = 0; i < j; i++) {
-    const k = parseInt(strArr[i], 10);
-
-    if (!isNaN(k)) {
-      const ltd = strArr[i].substring(strArr[i].length - 2);
-      const ld = strArr[i].substring(strArr[i].length - 1);
-      let suf = 'th';
-
-      if (ltd != '11' && ltd != '12' && ltd != '13') {
-        if (ld === '1') {
-          suf = 'st';
-        } else if (ld === '2') {
-          suf = 'nd';
-        } else if (ld === '3') {
-          suf = 'rd';
-        }
+      switch (number.slice(-1)) {
+        case '1':
+          return match + 'st';
+        case '2':
+          return match + 'nd';
+        case '3':
+          return match + 'rd';
+        default:
+          return match + 'th';
       }
-
-      strArr[i] += suf;
     }
-  }
-
-  return strArr.join(' ');
+  );
 }
 
 const transformFunctions = {
