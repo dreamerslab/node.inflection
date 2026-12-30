@@ -3,6 +3,32 @@ import { describe, it, expect } from 'vitest';
 
 describe('test .pluralize', function () {
   it.each([
+    'cache',
+    'ImageCache',
+    'headache',
+    'niche',
+    'tranche',
+    'avalanche',
+    'impasse',
+    'codebase',
+    'knowledge_base',
+    'KnowledgeBase',
+    'quota',
+    'disk_quota',
+  ])('should add and remove only the -s of %s', function (word) {
+    expect(inflection.singularize(word)).toEqual(word);
+    expect(inflection.pluralize(word)).toEqual(word + 's');
+    expect(inflection.pluralize(word + 's')).toEqual(word + 's');
+    expect(inflection.singularize(word + 's')).toEqual(word);
+  });
+
+  it('should still remove the -es of regular nouns in -ch and -ss', function () {
+    expect(inflection.singularize('coaches')).toEqual('coach');
+    expect(inflection.singularize('batches')).toEqual('batch');
+    expect(inflection.singularize('classes')).toEqual('class');
+  });
+
+  it.each([
     'ricotta',
     'trifecta',
     'regatta',
