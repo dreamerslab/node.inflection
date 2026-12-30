@@ -182,6 +182,26 @@ describe('test .pluralize and .singularize on common nouns', function () {
     expect(inflection.singularize(plural)).toEqual(singular);
     expect(inflection.singularize(singular)).toEqual(singular);
   });
+
+  it.each([
+    ['axis', 'axes'],
+    ['Axis', 'Axes'],
+    ['x_axis', 'x_axes'],
+    ['yAxis', 'yAxes'],
+    ['YAxis', 'YAxes'],
+    ['taxi', 'taxis'],
+    ['water_taxi', 'water_taxis'],
+    ['CityTaxi', 'CityTaxis'],
+    ['tax', 'taxes'],
+    ['income_tax', 'income_taxes'],
+    ['SalesTax', 'SalesTaxes'],
+    ['fax', 'faxes'],
+  ])('axis and taxi: %s <-> %s', function (singular, plural) {
+    expect(inflection.pluralize(singular)).toEqual(plural);
+    expect(inflection.pluralize(plural)).toEqual(plural);
+    expect(inflection.singularize(plural)).toEqual(singular);
+    expect(inflection.singularize(singular)).toEqual(singular);
+  });
 });
 
 describe('test .singularize', function () {
