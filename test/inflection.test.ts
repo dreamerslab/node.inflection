@@ -214,6 +214,30 @@ describe('test .singularize', function () {
     expect(inflection.singularize('heroes')).toEqual('hero');
   });
 
+  it.each([
+    ['hero', 'heroes'],
+    ['SuperHero', 'SuperHeroes'],
+    ['echo', 'echoes'],
+    ['veto', 'vetoes'],
+    ['torpedo', 'torpedoes'],
+    ['embargo', 'embargoes'],
+    ['volcano', 'volcanoes'],
+    ['potato', 'potatoes'],
+    ['photo', 'photos'],
+    ['canoe', 'canoes'],
+    ['toe', 'toes'],
+    ['big_toe', 'big_toes'],
+    ['hoe', 'hoes'],
+    ['woe', 'woes'],
+    ['oboe', 'oboes'],
+    ['aloe', 'aloes'],
+  ])('nouns in -o and -oe: %s <-> %s', function (singular, plural) {
+    expect(inflection.pluralize(singular)).toEqual(plural);
+    expect(inflection.pluralize(plural)).toEqual(plural);
+    expect(inflection.singularize(plural)).toEqual(singular);
+    expect(inflection.singularize(singular)).toEqual(singular);
+  });
+
   it('should singularize the given word', function () {
     expect(inflection.singularize('status')).toEqual('status');
     expect(inflection.singularize('child')).toEqual('child');
