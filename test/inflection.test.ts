@@ -289,6 +289,27 @@ describe('test .singularize', function () {
     expect(inflection.singularize('cameras')).toEqual('camera');
   });
 
+  it.each([
+    ['encyclopedia', 'encyclopedias'],
+    ['Encyclopedia', 'Encyclopedias'],
+    ['cafeteria', 'cafeterias'],
+    ['pizzeria', 'pizzerias'],
+    ['militia', 'militias'],
+    ['phobia', 'phobias'],
+    ['utopia', 'utopias'],
+    ['magnolia', 'magnolias'],
+    ['academia', 'academias'],
+    ['stadium', 'stadia'],
+    ['bacterium', 'bacteria'],
+    ['premium', 'premia'],
+    ['criterion', 'criteria'],
+  ])('nouns in -ia: %s <-> %s', function (singular, plural) {
+    expect(inflection.pluralize(singular)).toEqual(plural);
+    expect(inflection.pluralize(plural)).toEqual(plural);
+    expect(inflection.singularize(plural)).toEqual(singular);
+    expect(inflection.singularize(singular)).toEqual(singular);
+  });
+
   it('should singularize compounds of man and woman', function () {
     expect(inflection.singularize('policemen')).toEqual('policeman');
     expect(inflection.singularize('Firemen')).toEqual('Fireman');

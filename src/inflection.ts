@@ -470,6 +470,11 @@ const regex = {
       '^(beta|cta|delta|fajita|iota|magenta|regatta|ricotta|trifecta)$',
       'gi'
     ),
+    // Singular nouns ending in -ia, not plurals of -ium.
+    regularIa: new RegExp(
+      '(clopedia|wikipedia|(?:^|[^r])mania|phobia|philia|topia|algia|[^r]emia|militia|hysteria|cafeteria|pizzeria|wisteria|magnolia|begonia|dahlia|fuchsia|petunia|gardenia|pneumonia|malaria|fantasia|insignia|sepia|tibia)$',
+      'gi'
+    ),
     tium: new RegExp('([ti])um$', 'gi'),
     sis: new RegExp('sis$', 'gi'),
     // nouns that end in -fe and take a regular plural
@@ -506,6 +511,7 @@ const pluralRules: [RegExp, string?][] = [
   [regex.plural.menSingular, '$&s'],
   [regex.singular.manNonCompound, '$&s'],
   [regex.singular.regularTa, '$&s'],
+  [regex.singular.regularIa, '$&s'],
   [regex.singular.slice, '$&s'],
 
   // do not replace if its already a plural word
@@ -610,6 +616,7 @@ const singularRules: [RegExp, string?][] = [
   [regex.singular.bus],
   [regex.singular.buffalo],
   [regex.singular.regularTa],
+  [regex.singular.regularIa],
   [regex.singular.tium],
   [regex.singular.sis],
   [regex.singular.ffe],
