@@ -430,7 +430,7 @@ const regex = {
     // not mezzes and blintzes, the plurals of mezze and blintze
     zes: new RegExp('([^e]zz|(?:chin|[^n])tz|topaz)es$', 'gi'),
     whereases: new RegExp('^(whereas)es$', 'gi'),
-    criteria: new RegExp('^(criteri)a$', 'gi'),
+    criteria: new RegExp('(^criteri|phenomen)a$', 'gi'),
     genera: new RegExp('^genera$', 'gi'),
     nuclei: new RegExp('^(nucle)i$', 'gi'),
     nucleuses: new RegExp('^(nucle)uses$', 'gi'),
@@ -492,7 +492,7 @@ const regex = {
     goose: new RegExp('^goose$', 'gi'),
     quiz: new RegExp('(quiz|fez)$', 'gi'),
     whereas: new RegExp('^(whereas)$', 'gi'),
-    criterion: new RegExp('^(criteri)on$', 'gi'),
+    criterion: new RegExp('(^criteri|phenomen)on$', 'gi'),
     genus: new RegExp('^genus$', 'gi'),
     nucleus: new RegExp('^(nucle)us$', 'gi'),
     confetto: new RegExp('^(confett)o$', 'gi'),
