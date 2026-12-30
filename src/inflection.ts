@@ -393,6 +393,11 @@ const regex = {
     people: new RegExp('(pe)ople$', 'gi'),
     children: new RegExp('(child)ren$', 'gi'),
     tia: new RegExp('([ti])a$', 'gi'),
+    // nouns in -sis, not regular nouns in -se (rose, phrase, eclipse)
+    sisNouns: new RegExp(
+      '((?:ly|phy|oa|empha|metasta|metamorpho|gene|neme|exege|cathar|neuro|psycho|sclero|thrombo|necro|fibro|cirrho|symbio|tuberculo|mito|meio|apotheo)s)es$',
+      'gi'
+    ),
     analyses: new RegExp(
       '((a)naly|(b)a|(d)iagno|(p)arenthe|(p)rogno|(s)ynop|(t)he)ses$',
       'gi'
@@ -642,6 +647,7 @@ const singularRules: [RegExp, string?][] = [
   [regex.plural.confetti, '$1o'],
   [regex.plural.tia, '$1um'],
   [regex.plural.analyses, '$1sis'],
+  [regex.plural.sisNouns, '$1is'],
   [regex.plural.hives, '$1ve'],
   [regex.plural.curves, '$1'],
   [regex.plural.lrves, '$1f'],
