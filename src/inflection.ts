@@ -397,7 +397,7 @@ const regex = {
       '((a)naly|(b)a|(d)iagno|(p)arenthe|(p)rogno|(s)ynop|(t)he)ses$',
       'gi'
     ),
-    databases: new RegExp('(database)s$', 'gi'),
+    databases: new RegExp('((?:data|code|knowledge[ _-]?)base)s$', 'gi'),
     drives: new RegExp('(drive)s$', 'gi'),
     hives: new RegExp('(hi|ti)ves$', 'gi'),
     curves: new RegExp('(curve)s$', 'gi'),
@@ -409,6 +409,10 @@ const regex = {
     movies: new RegExp('(m)ovies$', 'gi'),
     aeiouyies: new RegExp('([^aeiouy]|qu)ies$', 'gi'),
     series: new RegExp('(s)eries$', 'gi'),
+    regularChes: new RegExp(
+      '(cache|(?:\\b|_|head|heart|tooth|stomach|back|belly|ear)ache|niche|tranche|avalanche|psyche|quiche|cliche|creche|moustache|mustache|mousse|posse|impasse|crevasse|finesse)s$',
+      'gi'
+    ),
     xes: new RegExp('(x|ch|ss|sh)es$', 'gi'),
     mice: new RegExp('([m|l])ice$', 'gi'),
     buses: new RegExp('(bus)es$', 'gi'),
@@ -467,7 +471,7 @@ const regex = {
     buffalo: new RegExp('(buffal|tomat|potat)o$', 'gi'),
     // Regular nouns ending in -ta, not plurals of -tum.
     regularTa: new RegExp(
-      '^(beta|cta|delta|fajita|iota|magenta|regatta|ricotta|trifecta)$',
+      '(^(beta|cta|delta|fajita|iota|magenta|regatta|ricotta|trifecta)|quota)$',
       'gi'
     ),
     tium: new RegExp('([ti])um$', 'gi'),
@@ -651,6 +655,7 @@ const singularRules: [RegExp, string?][] = [
   [regex.plural.movies, '$1ovie'],
   [regex.plural.aeiouyies, '$1y'],
   [regex.plural.series, '$1eries'],
+  [regex.plural.regularChes, '$1'],
   [regex.plural.xes, '$1'],
   [regex.plural.mice, '$1ouse'],
   [regex.plural.buses, '$1'],
