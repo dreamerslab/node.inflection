@@ -185,6 +185,30 @@ describe('test .pluralize and .singularize on common nouns', function () {
 });
 
 describe('test .singularize', function () {
+  it.each([
+    ['emphasis', 'emphases'],
+    ['oasis', 'oases'],
+    ['DesertOasis', 'DesertOases'],
+    ['paralysis', 'paralyses'],
+    ['dialysis', 'dialyses'],
+    ['catalysis', 'catalyses'],
+    ['neurosis', 'neuroses'],
+    ['metamorphosis', 'metamorphoses'],
+    ['genesis', 'geneses'],
+    ['nemesis', 'nemeses'],
+    ['hypothesis', 'hypotheses'],
+    ['rose', 'roses'],
+    ['purpose', 'purposes'],
+    ['phrase', 'phrases'],
+    ['eclipse', 'eclipses'],
+    ['cheese', 'cheeses'],
+  ])('nouns in -sis: %s <-> %s', function (singular, plural) {
+    expect(inflection.pluralize(singular)).toEqual(plural);
+    expect(inflection.pluralize(plural)).toEqual(plural);
+    expect(inflection.singularize(plural)).toEqual(singular);
+    expect(inflection.singularize(singular)).toEqual(singular);
+  });
+
   it('keeps singular nouns that only look like lice or mice', function () {
     for (const word of [
       'slice',
