@@ -413,7 +413,10 @@ const regex = {
     mice: new RegExp('([m|l])ice$', 'gi'),
     buses: new RegExp('(bus)es$', 'gi'),
     oes: new RegExp('(o)es$', 'gi'),
-    regularOes: new RegExp('(shoe|\\btoe|foe|canoe)s$', 'gi'),
+    regularOes: new RegExp(
+      '(shoe|foe|oboe|throe|tiptoe|mistletoe|(?:^|[^l])canoe|(?:\\b|_)(?:toe|hoe|woe|doe|roe|sloe|floe|aloe))s$',
+      'gi'
+    ),
     crises: new RegExp('(cris|ax|test)es$', 'gi'),
     octopuses: new RegExp('(octop|vir)uses$', 'gi'),
     aliases: new RegExp('(alias|canvas|status|campus)es$', 'gi'),
@@ -464,7 +467,10 @@ const regex = {
     us: new RegExp(`(${usNouns.join('|')})$`, 'gi'),
     radius: new RegExp('(alumn|bacill|fung|loc|radi|stimul)us$', 'gi'),
     bus: new RegExp('(bu)s$', 'gi'),
-    buffalo: new RegExp('(buffal|tomat|potat)o$', 'gi'),
+    buffalo: new RegExp(
+      '(buffal|tomat|potat|torped|embarg|volcan|\\bvet|_vet|(?:^|[^c])her|(?:\\b|_)ech)o$',
+      'gi'
+    ),
     // Regular nouns ending in -ta, not plurals of -tum.
     regularTa: new RegExp(
       '^(beta|cta|delta|fajita|iota|magenta|regatta|ricotta|trifecta)$',
