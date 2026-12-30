@@ -389,6 +389,16 @@ describe('test .underscore', function () {
     expect(inflection.underscore('MP')).toEqual('m_p');
     expect(inflection.underscore('MP', true)).toEqual('MP');
   });
+
+  it('should keep a leading underscore', function () {
+    expect(inflection.underscore('_')).toEqual('_');
+    expect(inflection.underscore('_id')).toEqual('_id');
+    expect(inflection.underscore('__typeName')).toEqual('__type_name');
+    expect(inflection.underscore('_MessageProperties')).toEqual(
+      '_message_properties'
+    );
+    expect(inflection.underscore('Message::_id')).toEqual('message/_id');
+  });
 });
 
 describe('test .humanize', function () {
@@ -449,6 +459,15 @@ describe('test .tableize', function () {
     expect(inflection.tableize('MessageBusProperty')).toEqual(
       'message_bus_properties'
     );
+  });
+
+  it('should pluralize the word after a leading underscore', function () {
+    expect(inflection.tableize('_messageProperty')).toEqual(
+      '_message_properties'
+    );
+    expect(inflection.tableize('_ox')).toEqual('_oxen');
+    expect(inflection.tableize('_Sheep')).toEqual('_sheep');
+    expect(inflection.tableize('Zoo::_ox')).toEqual('zoo/_oxen');
   });
 });
 
