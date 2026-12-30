@@ -206,6 +206,29 @@ describe('test .singularize', function () {
     expect(inflection.singularize('SeaLice')).toEqual('SeaLouse');
   });
 
+  it.each([
+    ['vertices', 'vertex'],
+    ['vortices', 'vortex'],
+    ['cortices', 'cortex'],
+    ['codices', 'codex'],
+    ['apices', 'apex'],
+    ['matrices', 'matrix'],
+    ['appendices', 'appendix'],
+    ['helices', 'helix'],
+    ['Appendices', 'Appendix'],
+    ['document_appendices', 'document_appendix'],
+    // the regular plurals and nouns in -ice
+    ['vortexes', 'vortex'],
+    ['appendixes', 'appendix'],
+    ['devices', 'device'],
+    ['services', 'service'],
+    ['invoices', 'invoice'],
+  ])('should singularize %s to %s', function (plural, singular) {
+    expect(inflection.singularize(plural)).toEqual(singular);
+    expect(inflection.pluralize(plural)).toEqual(plural);
+    expect(inflection.singularize(singular)).toEqual(singular);
+  });
+
   it('keeps the e in regular -oe nouns', function () {
     for (const word of ['shoe', 'horseshoe', 'toe', 'foe', 'canoe', 'Shoe']) {
       expect(inflection.singularize(word + 's')).toEqual(word);
