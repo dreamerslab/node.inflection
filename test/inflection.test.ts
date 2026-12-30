@@ -175,6 +175,9 @@ describe('test .pluralize and .singularize on common nouns', function () {
     ['meatloaf', 'meatloaves'],
     ['sheave', 'sheaves'],
     ['oaf', 'oafs'],
+    ['criterion', 'criteria'],
+    ['phenomenon', 'phenomena'],
+    ['NaturalPhenomenon', 'NaturalPhenomena'],
     ['belief', 'beliefs'],
   ])('%s <-> %s', function (singular, plural) {
     expect(inflection.pluralize(singular)).toEqual(plural);
